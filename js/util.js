@@ -1,0 +1,2 @@
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const fmt = (t, frames = true) => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t % 60), f = Math.floor((t % 1) * 30); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}${frames ? ':' + String(f).padStart(2, '0') : ''}`; };
